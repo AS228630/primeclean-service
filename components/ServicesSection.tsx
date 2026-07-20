@@ -1,21 +1,24 @@
-import { Building2, Layers, Sparkle, PanelTop, Repeat } from "lucide-react";
+"use client";
 
-const SERVICES = [
-  { icon: Building2, title: "Büroreinigung", desc: "Regelmäßige, gründliche Reinigung Ihrer Büroräume — angepasst an Ihren Rhythmus." },
-  { icon: Layers, title: "Treppenhausreinigung", desc: "Saubere, gepflegte Eingangsbereiche und Treppenhäuser für Wohn- und Gewerbeobjekte." },
-  { icon: Sparkle, title: "Grundreinigung", desc: "Intensive Tiefenreinigung für Umzüge, Renovierungen oder besondere Anlässe." },
-  { icon: PanelTop, title: "Fensterreinigung", desc: "Streifenfreie Fenster und Glasflächen, innen und außen." },
-  { icon: Repeat, title: "Unterhaltsreinigung", desc: "Laufende Pflege Ihrer Räumlichkeiten nach individuellem Plan." },
-];
+import { Building2, Layers, Sparkle, PanelTop, Repeat } from "lucide-react";
+import { useLocale } from "@/components/LocaleProvider";
 
 export function ServicesSection() {
+  const { t } = useLocale();
+
+  const SERVICES = [
+    { icon: Building2, title: t("services.office.title"), desc: t("services.office.desc") },
+    { icon: Layers, title: t("services.stairs.title"), desc: t("services.stairs.desc") },
+    { icon: Sparkle, title: t("services.deep.title"), desc: t("services.deep.desc") },
+    { icon: PanelTop, title: t("services.windows.title"), desc: t("services.windows.desc") },
+    { icon: Repeat, title: t("services.maintenance.title"), desc: t("services.maintenance.desc") },
+  ];
+
   return (
     <section id="leistungen" className="border-b border-border">
       <div className="mx-auto max-w-[1200px] px-6 py-16">
-        <p className="text-xs font-bold tracking-[0.14em] text-green">UNSERE LEISTUNGEN</p>
-        <h2 className="mt-2 font-display text-2xl font-extrabold text-text sm:text-3xl">
-          Reinigung, auf die Sie sich verlassen können
-        </h2>
+        <p className="text-xs font-bold tracking-[0.14em] text-green">{t("services.eyebrow")}</p>
+        <h2 className="mt-2 font-display text-2xl font-extrabold text-text sm:text-3xl">{t("services.title")}</h2>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map(({ icon: Icon, title, desc }) => (

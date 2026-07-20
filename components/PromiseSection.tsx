@@ -1,23 +1,28 @@
+"use client";
+
 import { Award, Handshake, Leaf, CheckCircle2 } from "lucide-react";
-
-const VALUES = [
-  { icon: Award, label: "Qualität" },
-  { icon: Handshake, label: "Vertrauen" },
-  { icon: Leaf, label: "Nachhaltigkeit" },
-];
-
-const PROMISES = [
-  "Zuverlässiger Service",
-  "Höchste Qualitätsstandards",
-  "Erfahrenes und geschultes Team",
-  "Nachhaltige Reinigungsmethoden",
-  "Kundenzufriedenheit steht an erster Stelle",
-];
+import { useLocale } from "@/components/LocaleProvider";
 
 export function PromiseSection() {
+  const { t } = useLocale();
+
+  const VALUES = [
+    { icon: Award, label: t("values.quality") },
+    { icon: Handshake, label: t("values.trust") },
+    { icon: Leaf, label: t("values.sustainability") },
+  ];
+
+  const PROMISES = [
+    t("promise.item1"),
+    t("promise.item2"),
+    t("promise.item3"),
+    t("promise.item4"),
+    t("promise.item5"),
+  ];
+
   return (
     <section id="ueber-uns" className="border-b border-border">
-      <div className="mx-auto grid max-w-[1200px] gap-0 overflow-hidden rounded-2xl border border-border sm:grid-cols-2 my-16 mx-6 lg:mx-auto">
+      <div className="mx-auto my-16 grid max-w-[1200px] gap-0 overflow-hidden rounded-2xl border border-border sm:mx-6 sm:grid-cols-2 lg:mx-auto">
         <div className="bg-white p-8">
           <div className="grid grid-cols-3 gap-4">
             {VALUES.map(({ icon: Icon, label }) => (
@@ -32,7 +37,7 @@ export function PromiseSection() {
         </div>
 
         <div className="bg-navy p-8 text-white">
-          <p className="text-xs font-bold tracking-[0.14em] text-green-light">UNSER VERSPRECHEN</p>
+          <p className="text-xs font-bold tracking-[0.14em] text-green-light">{t("promise.eyebrow")}</p>
           <ul className="mt-4 space-y-2.5">
             {PROMISES.map((p) => (
               <li key={p} className="flex items-start gap-2.5 text-[13.5px] text-white/85">

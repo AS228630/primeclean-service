@@ -1,32 +1,34 @@
+"use client";
+
 import { ArrowRight, Sparkles, Building2, Home as HomeIcon, Trees } from "lucide-react";
 import { Button } from "@/components/Button";
-
-const HIGHLIGHTS = [
-  { icon: Sparkles, label: "Zuverlässiger Service" },
-  { icon: Building2, label: "Höchste Qualitätsstandards" },
-  { icon: HomeIcon, label: "Erfahrenes Team" },
-  { icon: Trees, label: "Nachhaltige Methoden" },
-];
+import { useLocale } from "@/components/LocaleProvider";
 
 export function Hero() {
+  const { t } = useLocale();
+
+  const HIGHLIGHTS = [
+    { icon: Sparkles, label: t("hero.highlight1") },
+    { icon: Building2, label: t("hero.highlight2") },
+    { icon: HomeIcon, label: t("hero.highlight3") },
+    { icon: Trees, label: t("hero.highlight4") },
+  ];
+
   return (
     <section className="bg-navy text-white">
       <div className="mx-auto max-w-[1200px] px-6 py-16 lg:py-24">
-        <p className="text-xs font-bold tracking-[0.14em] text-green-light">GEBÄUDEREINIGUNG FRANKFURT AM MAIN</p>
+        <p className="text-xs font-bold tracking-[0.14em] text-green-light">{t("hero.eyebrow")}</p>
         <h1 className="mt-4 max-w-2xl font-display text-[2.5rem] font-extrabold leading-[1.1] sm:text-5xl">
-          Sauberkeit. Qualität. <span className="text-green-light">Vertrauen.</span>
+          {t("hero.title1")} <span className="text-green-light">{t("hero.title2")}</span>
         </h1>
-        <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-white/70">
-          PrimeClean Service ist Ihr zuverlässiger Partner für professionelle Gebäudereinigung —
-          von der Büroreinigung bis zur Grundreinigung, termingerecht und gründlich.
-        </p>
+        <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-white/70">{t("hero.desc")}</p>
 
         <div className="mt-8 flex flex-wrap gap-3">
           <Button href="/#kontakt">
-            Angebot anfordern <ArrowRight size={16} />
+            {t("hero.ctaPrimary")} <ArrowRight size={16} />
           </Button>
           <Button href="/#leistungen" variant="outline-light">
-            Unsere Leistungen
+            {t("hero.ctaSecondary")}
           </Button>
         </div>
 

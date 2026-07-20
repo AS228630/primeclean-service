@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { LocaleProvider } from "@/components/LocaleProvider";
 
 export const metadata: Metadata = {
   title: "PrimeClean Service — Gebäudereinigung Frankfurt am Main",
@@ -14,7 +15,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="de" className="h-full antialiased">
-      <body className="flex min-h-full flex-col bg-white text-text">{children}</body>
+      <body className="flex min-h-full flex-col bg-white text-text">
+        <LocaleProvider>{children}</LocaleProvider>
+      </body>
     </html>
   );
 }
