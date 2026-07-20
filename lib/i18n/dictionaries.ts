@@ -71,6 +71,10 @@ const de = {
   "footer.services": "Leistungen",
   "footer.contact": "Kontakt",
   "footer.rights": "Alle Rechte vorbehalten.",
+
+  "team.eyebrow": "Unser Team",
+  "team.title": "Erkennbar. Professionell. Vertrauenswürdig.",
+  "team.desc": "Unser Team tritt einheitlich und professionell auf — damit Sie auf den ersten Blick wissen, wer bei Ihnen vor Ort ist.",
 };
 
 const en: Record<keyof typeof de, string> = {
@@ -141,6 +145,10 @@ const en: Record<keyof typeof de, string> = {
   "footer.services": "Services",
   "footer.contact": "Contact",
   "footer.rights": "All rights reserved.",
+
+  "team.eyebrow": "Our Team",
+  "team.title": "Recognizable. Professional. Trustworthy.",
+  "team.desc": "Our team appears in a consistent, professional uniform — so you know at a glance who's on-site for you.",
 };
 
 const fa: Record<keyof typeof de, string> = {
@@ -211,6 +219,10 @@ const fa: Record<keyof typeof de, string> = {
   "footer.services": "خدمات",
   "footer.contact": "تماس با ما",
   "footer.rights": "کلیه حقوق محفوظ است.",
+
+  "team.eyebrow": "تیم ما",
+  "team.title": "قابل‌تشخیص. حرفه‌ای. قابل‌اعتماد.",
+  "team.desc": "تیم ما با یونیفرم یکسان و حرفه‌ای حاضر می‌شود — تا در نگاه اول بدانید چه کسی در محل شماست.",
 };
 
 export const dictionaries = { de, en, fa };
