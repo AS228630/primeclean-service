@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@import "@fontsource/manrope/700.css";
+@import "@fontsource/manrope/800.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+
+:root {
+  --color-navy: #001a35;
+  --color-navy-light: #0a2647;
+  --color-green: #4b8a2f;
+  --color-green-light: #5fa63e;
+  --color-bg: #ffffff;
+  --color-bg-soft: #f4f5f6;
+  --color-text: #1a2530;
+  --color-text-muted: #5b6773;
+  --color-text-faint: #8a94a0;
+  --color-border: #e4e7ea;
+}
+
+@theme inline {
+  --color-navy: var(--color-navy);
+  --color-navy-light: var(--color-navy-light);
+  --color-green: var(--color-green);
+  --color-green-light: var(--color-green-light);
+  --color-bg: var(--color-bg);
+  --color-bg-soft: var(--color-bg-soft);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-faint: var(--color-text-faint);
+  --color-border: var(--color-border);
+  --font-display: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 2px;
+  }
+  .input {
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-border);
+    background: white;
+    padding: 0.625rem 0.75rem;
+    font-size: 13px;
+    color: var(--color-text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .input::placeholder {
+    color: var(--color-text-faint);
+  }
+  .input:focus-visible {
+    border-color: var(--color-green);
+  }
+}
