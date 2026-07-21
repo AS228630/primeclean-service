@@ -36,7 +36,9 @@
 
 ## ۴. قدم‌های باقی‌مانده
 
-- [ ] اجرای migration `supabase/migrations/001_quote_requests.sql` در یه پروژه‌ی Supabase (هنوز وصل نشده)
+⚠️ **اصل مهم برای همه‌ی پروژه‌ها:** هر پروژه باید یه پروژه‌ی Supabase **کاملاً جدا و مستقل** داشته باشه — هیچ‌وقت دیتابیس بین چند پروژه به اشتراک گذاشته نشه. دلیل: پلن رایگان Supabase سقف ۵۰۰ مگابایت داره؛ اگه چند پروژه رو تو یه Supabase مشترک بذاریم، خیلی زود پر می‌شه و پروژه‌های دیگه هم تحت تأثیر قرار می‌گیرن. این پروژه (PrimeClean Service) باید پروژه‌ی Supabase خودش رو داشته باشه، جدا از CertCoach، Outlet Möbel، و Senmas Studio.
+
+- [ ] اجرای migration `supabase/migrations/001_quote_requests.sql` در یه پروژه‌ی Supabase **جدید و اختصاصی** (هنوز وصل نشده)
 - [ ] ست‌کردن `SUPABASE_URL` و `SUPABASE_SERVICE_ROLE_KEY` در Vercel
 - [ ] دیپلوی روی Vercel + اتصال دامنه‌ی واقعی
 - [ ] بعد از دیپلوی: اضافه‌کردن این پروژه به `REAL_PROJECTS` تو `lib/portfolioData.ts` در مخزن `senmas-studio`
